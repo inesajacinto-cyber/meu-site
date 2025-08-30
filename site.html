@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Loadstring</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 20px;
+        }
+        textarea {
+            width: 80%;
+            height: 100px;
+            font-size: 16px;
+            padding: 10px;
+            margin: 10px 0;
+            resize: none;
+        }
+        button {
+            font-size: 16px;
+            padding: 10px 15px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+    <script>
+        function gerarLoadstring() {
+            let inputTexto = document.getElementById("inputTexto").value;
+            let resultado = `loadstring(game:HttpGet("${inputTexto}"))()`;
+            document.getElementById("resultado").value = resultado;
+        }
+
+        function colarTexto() {
+            navigator.clipboard.readText().then(texto => {
+                document.getElementById("inputTexto").value = texto;
+            }).catch(err => {
+                alert("Erro ao colar: " + err);
+            });
+        }
+
+        function copiarTexto() {
+            let resultado = document.getElementById("resultado");
+            resultado.select();
+            document.execCommand("copy");
+           
+        }
+    </script>
+</head>
+<body>
+    <h2>Gerador de Loadstring</h2>
+    
+    <textarea id="inputTexto" placeholder="Digite ou cole um link"></textarea>
+    <br>
+    <button onclick="colarTexto()">Colar</button>
+    <button onclick="gerarLoadstring()">Gerar</button>
+    
+    <h3>Resultado:</h3>
+    <textarea id="resultado" readonly></textarea>
+    <br>
+    <button onclick="copiarTexto()">Copiar</button>
+</body>
+</html>
